@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英文单词自然拼读词族工具</title>
+    <style>
+        /* 这里放置完整的CSS代码 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+        }
+        
+        /* ... 其余完整的CSS样式 ... */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>英文单词自然拼读词族颜色标记工具</h1>
+            <p class="description">输入英文单词，查看其自然拼读词族，不同颜色标记不同类型的字母组合，直观展示发音规律。</p>
+        </div>
+        
+        <div class="input-section">
+            <input type="text" id="wordInput" placeholder="请输入英文单词，例如：elephant" autocomplete="off">
+            <button id="analyzeBtn">分析单词</button>
+        </div>
+        
+        <div class="examples">
+            <div class="example-word" data-word="cat">cat</div>
+            <div class="example-word" data-word="cake">cake</div>
+            <div class="example-word" data-word="light">light</div>
+            <div class="example-word" data-word="tree">tree</div>
+            <div class="example-word" data-word="phone">phone</div>
+            <div class="example-word" data-word="elephant">elephant</div>
+        </div>
+        
+        <div class="content">
+            <div class="word-display-section">
+                <h2>单词分析</h2>
+                <div class="pronunciation">
+                    音标: <span class="ipa" id="ipaDisplay">/ˈel.ɪ.fənt/</span>
+                </div>
+                <div class="word-display" id="wordDisplay"></div>
+                
+                <div class="color-legend">
+                    <div class="legend-item">
+                        <div class="color-box" style="background-color: #ff6b6b;"></div>
+                        <span>元音</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box" style="background-color: #4ecdc4;"></div>
+                        <span>辅音</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box" style="background-color: #95a5a6;"></div>
+                        <span>不发音字母</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box" style="background-color: #ff9ff3;"></div>
+                        <span>辅音组合</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box" style="background-color: #feca57;"></div>
+                        <span>混合音</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box" style="background-color: #48dbfb;"></div>
+                        <span>元音组合</span>
+                    </div>
+                </div>
+                
+                <h2 style="margin-top: 30px;">相关词族</h2>
+                <div class="word-family" id="wordFamily"></div>
+            </div>
+            
+            <div class="rules-section">
+                <h2>拼读规则解析</h2>
+                <div id="rulesDisplay"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 这里放置完整的JavaScript代码
+        document.addEventListener('DOMContentLoaded', function() {
+            const wordInput = document.getElementById('wordInput');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const wordDisplay = document.getElementById('wordDisplay');
+            const ipaDisplay = document.getElementById('ipaDisplay');
+            const rulesDisplay = document.getElementById('rulesDisplay');
+            const wordFamily = document.getElementById('wordFamily');
+            const exampleWords = document.querySelectorAll('.example-word');
+            
+            // 单词数据
+            const wordData = {
+                'cat': {
+                    ipa: '/kæt/',
+                    letters: [
+                        {char: 'c', type: 'consonant'},
+                        {char: 'a', type: 'vowel'},
+                        {char: 't', type: 'consonant'}
+                    ],
+                    family: ['bat', 'rat', 'mat', 'hat', 'fat', 'sat', 'pat'],
+                    rules: [
+                        {
+                            title: '字母c在词首发/k/音',
+                            example: '如：cat, car, cake, come'
+                        },
+                        {
+                            title: '短元音a在闭音节中发/æ/音',
+                            example: '如：bat, hat, mat, rat'
+                        },
+                        {
+                            title: '字母t在词尾发/t/音',
+                            example: '如：cat, bat, hat, rat'
+                        }
+                    ]
+                },
+                // ... 其他单词数据
+            };
+            
+            // 其余JavaScript代码...
+        });
+    </script>
+</body>
+</html>
